@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="drive_wheel" params="side sign">
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/><child link="${side}_wheel_link"/>
+      <origin xyz="0 ${sign*wheel_track/2} 0"/>
+      <!-- Positive rotation of either wheel propels the robot along +X. -->
+      <axis xyz="0 1 0"/>
+      <limit effort="2.0" velocity="25.0"/>
+      <dynamics damping="0.01" friction="0.0"/>
+    </joint>
+    <link name="${side}_wheel_link">
+      <visual>
+        <geometry><mesh filename="package://robot_description/meshes/${side}_wheel.stl"
+          scale="${wheel_radius/0.0325} ${wheel_width/0.027} ${wheel_radius/0.0325}"/></geometry>
+        <material name="tyre"><color rgba="0.13 0.16 0.20 1"/></material>
+      </visual>
+      <!-- Visible index mark makes rotation apparent on the symmetric tyres. -->
+      <visual name="${side}_rotation_marker">
+        <origin xyz="${wheel_radius*0.60} ${sign*(wheel_width/2+0.0005)} 0"/>
+        <geometry><box size="${wheel_radius*0.55} 0.001 0.003"/></geometry>
+        <material name="wheel_marker"><color rgba="1.0 0.66 0.10 1"/></material>
+      </visual>
+      <collision>
+        <origin rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      </collision>
+      <xacro:wheel_inertial mass="${wheel_mass}" radius="${wheel_radius}" width="${wheel_width}"/>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="robot_chassis" params="">
+    <!-- Root stays inertial-free for KDL; base_link is at the drive axle midpoint. -->
+    <link name="base_footprint"/>
+    <joint name="base_joint" type="fixed">
+      <parent link="base_footprint"/><child link="base_link"/>
+      <origin xyz="0 0 ${wheel_radius}"/>
+    </joint>
+    <link name="base_link">
+      <visual>
+        <geometry><mesh filename="package://robot_description/meshes/chassis.stl"/></geometry>
+        <material name="chassis"><color rgba="0.70 0.74 0.80 1"/></material>
+      </visual>
+      <!-- Three simple shapes leave the drive-wheel wells free of collision volume. -->
+      <collision name="lower_center">
+        <origin xyz="0.060 0 0.0153"/>
+        <geometry><box size="0.300 0.220 0.063"/></geometry>
+      </collision>
+      <collision name="lower_deck">
+        <origin xyz="0.060 0 0.0488"/>
+        <geometry><cylinder radius="0.19498" length="0.004"/></geometry>
+      </collision>
+      <collision name="upper_body">
+        <origin xyz="0.060 0 0.0828"/>
+        <geometry><cylinder radius="0.165" length="0.064"/></geometry>
+      </collision>
+      <xacro:box_inertial mass="${chassis_mass}" x="0.389954" y="0.387660" z="0.136"
+                         xyz="0.060 0 0.0468"/>
+    </link>
+    <xacro:drive_wheel side="left" sign="1"/>
+    <xacro:drive_wheel side="right" sign="-1"/>
+
+    <!-- The supplied model has a ball-transfer caster, not a fork/swivel caster.
+         Its spherical contact is orientation-independent; no artificial steering joint. -->
+    <joint name="caster_joint" type="fixed">
+      <parent link="base_link"/><child link="caster_link"/>
+      <origin xyz="0.195 0 ${caster_radius-wheel_radius}"/>
+    </joint>
+    <link name="caster_link">
+      <visual>
+        <geometry><mesh filename="package://robot_description/meshes/caster.stl"
+          scale="${caster_radius/0.015} ${caster_radius/0.015} ${caster_radius/0.015}"/></geometry>
+        <material name="caster"><color rgba="0.40 0.45 0.51 1"/></material>
+      </visual>
+      <!-- Unnamed so the URDF-to-SDF converter applies link friction. -->
+      <collision><geometry><sphere radius="${caster_radius}"/></geometry></collision>
+      <collision name="caster_housing">
+        <origin xyz="0 0 0.015"/>
+        <geometry><box size="0.057 0.086 0.020"/></geometry>
+      </collision>
+      <xacro:box_inertial mass="${caster_mass}" x="0.057" y="0.086" z="0.040" xyz="0 0 0.010"/>
+    </link>
+  </xacro:macro>
+</robot>

@@ -1,0 +1,14 @@
+/**:
+  ros__parameters:
+    # Trial profile for the indoor differential-drive simulation.
+    # RGB-D feature matching remains independent from the local EKF.
+    Reg/Force3DoF: "true"
+    RGBD/OptimizeMaxError: "2.5"
+    Grid/CellSize: "0.05"
+    Grid/3D: "false"
+    Grid/RayTracing: "true"
+    Grid/RangeMin: "0.15"
+    Grid/RangeMax: "4.0"
+    Grid/NormalsSegmentation: "false"
+    Grid/MaxGroundHeight: "0.02"
+    Grid/MaxObstacleHeight: "0.45"

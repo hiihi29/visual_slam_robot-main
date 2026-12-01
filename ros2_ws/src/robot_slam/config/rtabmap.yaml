@@ -1,0 +1,27 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+    frame_id: base_footprint
+    map_frame_id: map
+    # Empty means odometry is received on the remapped odom topic.
+    odom_frame_id: ""
+    publish_tf: true
+    tf_delay: 0.05
+    tf_tolerance: 0.1
+    subscribe_depth: true
+    subscribe_rgb: true
+    subscribe_rgbd: false
+    subscribe_odom_info: true
+    approx_sync: false
+    qos: 1
+    qos_image: 1
+    qos_camera_info: 1
+    qos_odom: 1
+    topic_queue_size: 20
+    sync_queue_size: 20
+    wait_for_transform: 0.2
+    ground_truth_frame_id: ""
+    ground_truth_base_frame_id: ""
+    Mem/IncrementalMemory: "true"
+    Mem/DepthCompressionFormat: ".png"
+    Grid/Sensor: "1"

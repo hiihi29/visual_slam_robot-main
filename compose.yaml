@@ -1,0 +1,38 @@
+name: visual_slam_robot
+
+services:
+  dev:
+    image: visual_slam_robot:humble
+    container_name: visual_slam_dev
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    # Match the host account so generated files remain editable on the host.
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      HOME: /tmp/robot-home
+      DISPLAY: ${DISPLAY:-:0}
+      XAUTHORITY: /tmp/robot.xauth
+      XDG_RUNTIME_DIR: /tmp/robot-runtime
+      QT_X11_NO_MITSHM: "1"
+      # CPU rendering works without exposing GPU devices to the container.
+      LIBGL_ALWAYS_SOFTWARE: ${LIBGL_ALWAYS_SOFTWARE:-true}
+      # Gazebo server, GUI and bridge all run in this single container.
+      IGN_IP: 127.0.0.1
+      IGN_PARTITION: visual_slam_robot
+    volumes:
+      - ./ros2_ws:/ros2_ws
+      - ./data:/data
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - type: bind
+        source: ${XAUTHORITY:-/dev/null}
+        target: /tmp/robot.xauth
+        read_only: true
+        bind:
+          create_host_path: false
+    working_dir: /ros2_ws
+    init: true
+    stdin_open: true
+    tty: true
+    command: ["bash", "-c", "mkdir -p /tmp/robot-home /tmp/robot-runtime && chmod 700 /tmp/robot-runtime && exec sleep infinity"]
+    shm_size: 512m

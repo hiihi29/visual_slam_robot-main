@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:property name="d435i_depth_in_body" value="${[0.0082, 0.0175, 0]}"/>
+  <xacro:property name="d435i_imu_in_depth" value="${[-0.01174, -0.00552, 0.0051]}"/>
+
+  <xacro:macro name="camera_sensor_frame" params="name xyz">
+    <joint name="camera_${name}_joint" type="fixed">
+      <parent link="camera_link"/><child link="camera_${name}_frame"/>
+      <origin xyz="${xyz}"/>
+    </joint>
+    <link name="camera_${name}_frame"/>
+    <joint name="camera_${name}_optical_joint" type="fixed">
+      <parent link="camera_${name}_frame"/><child link="camera_${name}_optical_frame"/>
+      <!-- Optical +Z = body +X; optical +X = body -Y; optical +Y = body -Z. -->
+      <origin rpy="${-pi/2} 0 ${-pi/2}"/>
+    </joint>
+    <link name="camera_${name}_optical_frame"/>
+  </xacro:macro>
+
+  <xacro:macro name="robot_camera" params="">
+    <joint name="camera_mount_joint" type="fixed">
+      <parent link="base_link"/><child link="camera_mount_link"/>
+      <origin xyz="0.180 0 0.0508"/>
+    </joint>
+    <link name="camera_mount_link">
+      <visual>
+        <geometry><mesh filename="package://robot_description/meshes/camera_mount.stl"/></geometry>
+        <material name="mount"><color rgba="0.12 0.56 0.47 1"/></material>
+      </visual>
+      <!-- Vertical plate and foot approximate the actual L-shaped bracket. -->
+      <collision><origin xyz="0.0175 0 0.044"/>
+        <geometry><box size="0.005 0.091 0.088"/></geometry></collision>
+      <collision><origin xyz="0 0 0.0025"/>
+        <geometry><box size="0.040 0.091 0.005"/></geometry></collision>
+      <xacro:box_inertial mass="${mount_mass}" x="0.040" y="0.091" z="0.088" xyz="0 0 0.044"/>
+    </link>
+    <joint name="camera_body_joint" type="fixed">
+      <parent link="camera_mount_link"/><child link="camera_body_link"/>
+      <origin xyz="0.0325 0 0.08000085" rpy="0 ${camera_pitch} 0"/>
+    </joint>
+    <link name="camera_body_link">
+      <visual>
+        <geometry><mesh filename="package://robot_description/meshes/d435i.stl"/></geometry>
+        <material name="camera_case"><color rgba="0.22 0.48 0.67 1"/></material>
+      </visual>
+      <collision><geometry><box size="0.025 0.090 0.025002"/></geometry></collision>
+      <xacro:box_inertial mass="${camera_mass}" x="0.025" y="0.090" z="0.025002"/>
+    </link>
+    <!-- Nominal D435 depth origin: 4.3 mm behind the front, 17.5 mm left
+         of housing center. Sensor offsets follow realsense2_description.
+         These are nominal extrinsics, not the calibration of a physical unit. -->
+    <joint name="camera_link_joint" type="fixed">
+      <parent link="camera_body_link"/><child link="camera_link"/>
+      <origin xyz="${d435i_depth_in_body[0]} ${d435i_depth_in_body[1]} ${d435i_depth_in_body[2]}"/>
+    </joint>
+    <link name="camera_link"/>
+    <xacro:if value="$(arg publish_camera_optical_frames)">
+      <xacro:camera_sensor_frame name="depth" xyz="0 0 0"/>
+      <xacro:camera_sensor_frame name="color" xyz="0 0.015 0"/>
+      <xacro:camera_sensor_frame name="infra1" xyz="0 0 0"/>
+      <xacro:camera_sensor_frame name="infra2" xyz="0 -0.050 0"/>
+      <xacro:camera_sensor_frame name="accel" xyz="${d435i_imu_in_depth[0]} ${d435i_imu_in_depth[1]} ${d435i_imu_in_depth[2]}"/>
+      <xacro:camera_sensor_frame name="gyro" xyz="${d435i_imu_in_depth[0]} ${d435i_imu_in_depth[1]} ${d435i_imu_in_depth[2]}"/>
+    </xacro:if>
+  </xacro:macro>
+</robot>

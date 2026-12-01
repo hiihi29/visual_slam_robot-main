@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.8">
+  <model name="vo_room_features">
+    <static>true</static>
+    <link name="panels">
+      <visual name="east">
+        <pose>2.932 0 .85 0 0 3.141592653589793</pose>
+        <geometry>
+          <mesh>
+            <uri>model://vo_room_features/meshes/wall_panel.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://vo_room_features/materials/textures/east.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="north">
+        <pose>0 2.932 .85 0 0 -1.5707963267948966</pose>
+        <geometry>
+          <mesh>
+            <uri>model://vo_room_features/meshes/wall_panel.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://vo_room_features/materials/textures/north.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="west">
+        <pose>-2.932 0 .85 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://vo_room_features/meshes/wall_panel.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://vo_room_features/materials/textures/west.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="south">
+        <pose>0 -2.932 .85 0 0 1.5707963267948966</pose>
+        <geometry>
+          <mesh>
+            <uri>model://vo_room_features/meshes/wall_panel.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://vo_room_features/materials/textures/south.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

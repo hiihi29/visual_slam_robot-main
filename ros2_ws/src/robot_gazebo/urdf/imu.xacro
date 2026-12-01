@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="imu_axis_noise" params="axis stddev bias_stddev">
+    <xacro:element xacro:name="${axis}">
+      <noise type="gaussian">
+        <mean>0</mean>
+        <stddev>${stddev}</stddev>
+        <bias_mean>0</bias_mean>
+        <bias_stddev>${bias_stddev}</bias_stddev>
+      </noise>
+    </xacro:element>
+  </xacro:macro>
+
+  <xacro:macro name="d435i_imu">
+    <!-- The D435i accel and gyro share the same nominal origin and body axes. -->
+    <gazebo reference="camera_body_link">
+      <sensor name="d435i_imu" type="imu">
+        <pose>
+          ${d435i_depth_in_body[0] + d435i_imu_in_depth[0]}
+          ${d435i_depth_in_body[1] + d435i_imu_in_depth[1]}
+          ${d435i_depth_in_body[2] + d435i_imu_in_depth[2]}
+          0 0 0
+        </pose>
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/d435i/imu</topic>
+        <imu>
+          <angular_velocity>
+            <xacro:imu_axis_noise axis="x" stddev="0.002" bias_stddev="0.0003"/>
+            <xacro:imu_axis_noise axis="y" stddev="0.002" bias_stddev="0.0003"/>
+            <xacro:imu_axis_noise axis="z" stddev="0.002" bias_stddev="0.0003"/>
+          </angular_velocity>
+          <linear_acceleration>
+            <xacro:imu_axis_noise axis="x" stddev="0.03" bias_stddev="0.005"/>
+            <xacro:imu_axis_noise axis="y" stddev="0.03" bias_stddev="0.005"/>
+            <xacro:imu_axis_noise axis="z" stddev="0.03" bias_stddev="0.005"/>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+</robot>

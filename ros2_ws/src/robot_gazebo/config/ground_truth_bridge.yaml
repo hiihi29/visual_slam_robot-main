@@ -1,0 +1,6 @@
+# Opt-in evaluation data. No TF bridge and no estimator input here.
+- ros_topic_name: /ground_truth/odometry
+  gz_topic_name: /model/visual_slam_robot/ground_truth
+  ros_type_name: nav_msgs/msg/Odometry
+  gz_type_name: ignition.msgs.Odometry
+  direction: GZ_TO_ROS

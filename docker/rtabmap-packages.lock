@@ -1,0 +1,10 @@
+ros-humble-rtabmap=0.23.14-2jammy.20261105.211859
+ros-humble-rtabmap-conversions=0.23.13-1jammy.20261110.114904
+ros-humble-rtabmap-launch=0.23.13-1jammy.20261123.223828
+ros-humble-rtabmap-msgs=0.23.13-1jammy.20261105.204450
+ros-humble-rtabmap-odom=0.23.13-1jammy.20261111.091548
+ros-humble-rtabmap-rviz-plugins=0.23.13-1jammy.20261123.222235
+ros-humble-rtabmap-slam=0.23.13-1jammy.20261111.091532
+ros-humble-rtabmap-sync=0.23.13-1jammy.20261110.121305
+ros-humble-rtabmap-util=0.23.13-1jammy.20261111.084629
+ros-humble-rtabmap-viz=0.23.13-1jammy.20261111.084710

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>robot_gazebo</name><version>0.2.0</version>
+  <description>Fortress simulation with an aligned, ideal D435i RGB-D camera.</description>
+  <maintainer email="maintainer@example.com">Robot project maintainers</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>robot_description</exec_depend><exec_depend>xacro</exec_depend>
+  <exec_depend>ament_index_python</exec_depend><exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend><exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend><exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <test_depend>ament_cmake_pytest</test_depend><test_depend>python3-yaml</test_depend>
+  <test_depend>launch_testing_ament_cmake</test_depend><test_depend>launch_testing</test_depend>
+  <test_depend>rclcpp</test_depend><test_depend>rclpy</test_depend>
+  <test_depend>tf2_msgs</test_depend><test_depend>sensor_msgs</test_depend>
+  <test_depend>nav_msgs</test_depend><test_depend>rosgraph_msgs</test_depend>
+  <test_depend>rcl_interfaces</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

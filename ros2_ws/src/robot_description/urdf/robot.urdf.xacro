@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<robot name="visual_slam_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Lengths m, masses kg, inertia kg m^2, angles radians. -->
+  <xacro:arg name="wheel_radius" default="0.0325"/>
+  <xacro:arg name="wheel_width" default="0.027"/>
+  <xacro:arg name="wheel_track" default="0.273"/>
+  <xacro:arg name="caster_radius" default="0.015"/>
+  <!-- Unmeasured masses: replace these estimates after weighing the robot. -->
+  <xacro:arg name="chassis_mass" default="4.0"/>
+  <xacro:arg name="wheel_mass" default="0.12"/>
+  <xacro:arg name="caster_mass" default="0.08"/>
+  <xacro:arg name="mount_mass" default="0.06"/>
+  <xacro:arg name="camera_mass" default="0.075"/>
+  <xacro:arg name="publish_camera_optical_frames" default="true"/>
+  <xacro:arg name="camera_pitch" default="0.0"/>
+  <xacro:property name="camera_pitch" value="$(arg camera_pitch)"/>
+  <xacro:property name="wheel_radius" value="$(arg wheel_radius)"/>
+  <xacro:property name="wheel_width" value="$(arg wheel_width)"/>
+  <xacro:property name="wheel_track" value="$(arg wheel_track)"/>
+  <xacro:property name="caster_radius" value="$(arg caster_radius)"/>
+  <xacro:property name="chassis_mass" value="$(arg chassis_mass)"/>
+  <xacro:property name="wheel_mass" value="$(arg wheel_mass)"/>
+  <xacro:property name="caster_mass" value="$(arg caster_mass)"/>
+  <xacro:property name="mount_mass" value="$(arg mount_mass)"/>
+  <xacro:property name="camera_mass" value="$(arg camera_mass)"/>
+  <xacro:include filename="$(find robot_description)/urdf/inertials.xacro"/>
+  <xacro:include filename="$(find robot_description)/urdf/chassis.xacro"/>
+  <xacro:include filename="$(find robot_description)/urdf/camera_d435i.xacro"/>
+  <xacro:robot_chassis/>
+  <xacro:robot_camera/>
+</robot>

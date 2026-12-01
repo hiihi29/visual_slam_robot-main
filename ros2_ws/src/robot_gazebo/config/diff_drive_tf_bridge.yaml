@@ -1,0 +1,7 @@
+# Genuine Gazebo Transport -> ROS conversion, not a ROS TF relay/remapper.
+# The source is exclusively DiffDrive's odom -> base_footprint transform.
+- ros_topic_name: /tf
+  gz_topic_name: /model/visual_slam_robot/odom_tf
+  ros_type_name: tf2_msgs/msg/TFMessage
+  gz_type_name: ignition.msgs.Pose_V
+  direction: GZ_TO_ROS

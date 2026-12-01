@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.8)
+project(robot_gazebo)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch config urdf worlds models rviz DESTINATION share/${PROJECT_NAME})
+if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
+  find_package(launch_testing_ament_cmake REQUIRED)
+  add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../tools/tf_source_audit
+    ${CMAKE_CURRENT_BINARY_DIR}/tf_source_audit)
+  ament_add_pytest_test(rgbd_contract test/test_rgbd_description.py TIMEOUT 60)
+  add_launch_test(test/test_sim_contract.launch.py TARGET sim_contract TIMEOUT 180
+    ENV "TF_SOURCE_AUDIT_EXECUTABLE=$<TARGET_FILE:check_tf_sources>")
+  set_tests_properties(sim_contract PROPERTIES RUN_SERIAL TRUE)
+endif()
+ament_package()

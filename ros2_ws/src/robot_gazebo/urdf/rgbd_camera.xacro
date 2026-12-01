@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="d435i_rgbd" params="">
+    <!-- Keep the physical housing link so the sensor retains its mount pose. -->
+    <gazebo reference="camera_body_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+    <gazebo reference="camera_body_link">
+      <sensor name="d435i_rgbd" type="rgbd_camera">
+        <!-- At the nominal COLOR optical center. Gazebo looks along +X;
+             only ROS optical axes are rotated, not this native sensor pose. -->
+        <pose>0.0082 0.0325 0 0 0 0</pose>
+        <always_on>true</always_on><visualize>false</visualize>
+        <update_rate>$(arg camera_rate)</update_rate>
+        <topic>/d435i/rgbd</topic>
+        <camera>
+          <optical_frame_id>camera_color_optical_frame</optical_frame_id>
+          <horizontal_fov>$(arg camera_hfov)</horizontal_fov>
+          <image><width>$(arg camera_width)</width><height>$(arg camera_height)</height><format>R8G8B8</format></image>
+          <clip><near>0.10</near><far>6.0</far></clip>
+          <depth_camera><clip><near>0.15</near><far>6.0</far></clip></depth_camera>
+        </camera>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+</robot>
