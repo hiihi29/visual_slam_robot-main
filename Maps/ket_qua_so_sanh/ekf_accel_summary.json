@@ -1,0 +1,12 @@
+{
+  "gyro_updates": 138444,
+  "frames": 5206,
+  "max_state_alignment_dt_s": 0.004752158729615985,
+  "covariance_policy": "VO delta covariance / dt^2; floors: 0.03 m/s, 0.04 rad/s. Gyro: recorded covariance.",
+  "gyro_bias_corrected": true,
+  "gyro_yaw_bias_rad_s": 0.006403572231207288,
+  "encoder_used": false,
+  "acceleration_fused_as_velocity": false,
+  "acceleration_fused": true,
+  "acceleration_used_for_gravity_and_stationarity": true
+}

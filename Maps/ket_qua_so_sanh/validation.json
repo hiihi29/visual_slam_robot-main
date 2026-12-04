@@ -1,0 +1,23 @@
+{
+  "geometry_checks": {
+    "front_plane_projection": "passed",
+    "grazing_floor_surfel_projection": "passed (max analytic error < 1e-5 m)",
+    "pose_interpolation_and_out_of_range": "passed",
+    "binary_PLY_round_trip": "passed"
+  },
+  "CXX_build": "passed",
+  "libraries": {
+    "numpy": "1.21.5",
+    "scipy": "1.8.0",
+    "opencv": "4.5.4"
+  },
+  "scope": "Synthetic geometry sanity checks plus full dataset processing; no ground-truth position accuracy assertion",
+  "local_HTML_links_checked": 54,
+  "missing_links": [],
+  "final_PLY_points": 565201,
+  "final_PLY_finite": true,
+  "selected_database_quick_check": "ok",
+  "PNG_files_verified": 14,
+  "input_size_and_mtime_unchanged": true,
+  "viewer_javascript_syntax": "passed with Node --check"
+}

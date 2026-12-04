@@ -1,0 +1,5 @@
+{
+  "bias_rad_s": 0.006410814991881482,
+  "integration": "trapezoid, recorded timestamps; no prior over gaps >=0.5s",
+  "role": "relative yaw guess inside visual registration; not tightly coupled inertial optimization"
+}

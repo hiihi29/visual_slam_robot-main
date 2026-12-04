@@ -1,0 +1,26 @@
+{
+  "ban_do_tot_nhat/ban_do_3d.ply": {
+    "bytes": 8478195,
+    "sha256": "6602e5ad39b5c13b0b0b3d92f421bea235aa5d1cc5833db823906187b72b5cb6"
+  },
+  "ban_do_tot_nhat/ban_do_2d.png": {
+    "bytes": 5435,
+    "sha256": "27f978914a43f06f2d92c1fd06c4afa48c0b2379a4e477e65fa4dd6a6ad198dc"
+  },
+  "ban_do_tot_nhat/ban_do.yaml": {
+    "bytes": 116,
+    "sha256": "82c6cc8415b63e4fd8968aef1629e0ea9244d616ad340e0bf5b236ea53643295"
+  },
+  "bao_cao.html": {
+    "bytes": 13677,
+    "sha256": "db9a81a35303194ddf8129b5a20c4bb7bb13198a4640f57dd7f75077de13a722"
+  },
+  "evaluation.json": {
+    "bytes": 142831,
+    "sha256": "b3bfab1b6587fbcdf81437ba284fb2749004d1b5c8ad99d4ac85ef0f8a88fa56"
+  },
+  "validation.json": {
+    "bytes": 759,
+    "sha256": "783d50e1701d94db22a395a1793f6f4b3d0edc3862da67f8279337b975c7775c"
+  }
+}

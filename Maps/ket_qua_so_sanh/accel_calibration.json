@@ -1,0 +1,13 @@
+{
+  "offset_m_s2": [
+    7.287579755360322e-05,
+    -7.335172419002164e-06,
+    9.640518199784854
+  ],
+  "variance_m2_s4": [
+    0.0225,
+    0.0225,
+    0.0225
+  ],
+  "model": "Fixed gravity alignment, planar motion; subtract initial specific-force median, fuse body ax/ay. Tilt changes violate this model."
+}

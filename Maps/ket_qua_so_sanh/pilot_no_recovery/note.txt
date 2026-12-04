@@ -1,0 +1,1 @@
+Interrupted pilot: disabled recovery caused prolonged tracking loss. Not used for final sensor comparison.

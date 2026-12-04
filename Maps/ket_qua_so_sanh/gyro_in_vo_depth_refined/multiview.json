@@ -1,0 +1,19 @@
+{
+  "cache_key": {
+    "version": 1,
+    "poses_sha256": "d28002da0e76be90be2e6e36ca135d7817b07b024c0f68ab6d1a9a69fb2a17f5",
+    "calibration_sha256": "6bacddf97a931a15a73a05fa6102f17bfe61eb6fd1c153d91b8d6b3cbe083540"
+  },
+  "points_before_visibility_check": 676300,
+  "points": 457142,
+  "floor_estimate": {
+    "confident": true,
+    "level_m": -0.16707380829090673,
+    "mad_m": 0.0017873561479251898,
+    "candidate_points": 62435,
+    "dominant_fraction": 0.9213742291983663,
+    "supporting_sampled_frames": 87,
+    "rejection_margin_m": 0.08,
+    "assumption": "Flat floor and approximately fixed camera tilt, checked across the recording; height estimated from depth normals, not supplied."
+  }
+}

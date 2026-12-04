@@ -1,0 +1,58 @@
+{
+  "vo_only": {
+    "pairs": 188,
+    "median_cm": 4.1862263047452695,
+    "p90_cm": 11.099806588968505,
+    "revisit_pairs": 61,
+    "revisit_median_cm": 5.453087314094214,
+    "revisit_p90_cm": 12.696905215696356
+  },
+  "ekf_gyro": {
+    "pairs": 188,
+    "median_cm": 3.6644743538674063,
+    "p90_cm": 10.311215655998486,
+    "revisit_pairs": 61,
+    "revisit_median_cm": 4.388071281042526,
+    "revisit_p90_cm": 11.573720500654947
+  },
+  "ekf_accel": {
+    "pairs": 188,
+    "median_cm": 3.846106832398054,
+    "p90_cm": 10.7505634530923,
+    "revisit_pairs": 61,
+    "revisit_median_cm": 5.055234032988389,
+    "revisit_p90_cm": 12.066590716162056
+  },
+  "gyro_in_vo": {
+    "pairs": 188,
+    "median_cm": 3.526811539991717,
+    "p90_cm": 10.361348038710764,
+    "revisit_pairs": 61,
+    "revisit_median_cm": 4.041858255599386,
+    "revisit_p90_cm": 12.015846868454267
+  },
+  "gyro_in_vo_tuned": {
+    "pairs": 188,
+    "median_cm": 3.9864761124165398,
+    "p90_cm": 10.959517691535769,
+    "revisit_pairs": 61,
+    "revisit_median_cm": 4.766017087798566,
+    "revisit_p90_cm": 11.616231207489962
+  },
+  "gyro_in_vo_depth_refined": {
+    "pairs": 188,
+    "median_cm": 5.2788789302742165,
+    "p90_cm": 127.73181735789004,
+    "revisit_pairs": 61,
+    "revisit_median_cm": 76.02780257313914,
+    "revisit_p90_cm": 182.55205627928348
+  },
+  "ekf_gyro_tuned": {
+    "pairs": 188,
+    "median_cm": 3.9306186520799367,
+    "p90_cm": 11.135122295951067,
+    "revisit_pairs": 61,
+    "revisit_median_cm": 4.984260394091226,
+    "revisit_p90_cm": 14.045678025112963
+  }
+}

@@ -36,5 +36,10 @@ Thumbs.db
 /results/
 /scan_20261203T024114Z/
 
+# Du lieu trung gian dung luong lon; van luu ban do va bao cao
+/Maps/**/*.db
+/Maps/**/*.db3
+/Maps/**/*.bin
+
 /Bản ghi thử 1 - 15h.zip
 /Bản ghi thử 1 - 15h/scan_20261201T070146Z_0.db3

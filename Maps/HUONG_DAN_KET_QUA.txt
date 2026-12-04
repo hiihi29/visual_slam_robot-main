@@ -1,0 +1,25 @@
+KẾT QUẢ DỰNG BẢN ĐỒ 2D/3D
+
+Mở báo cáo: ket_qua_so_sanh/bao_cao.html
+Bản đồ được chọn: ket_qua_so_sanh/ban_do_tot_nhat/xem_3d.html
+
+Đã chia riêng từng cấu hình trong ket_qua_so_sanh/:
+- vo_only/: VO RGB-D thuần.
+- ekf_gyro/: VO + EKF + gyro.
+- ekf_accel/: VO + EKF + gyro + gia tốc ax/ay (mô hình chuyển động phẳng).
+- gyro_in_vo/: Gyro dự đoán chuyển động ngay trong VO.
+- gyro_in_vo_tuned/: Gyro trong VO + tinh chỉnh visual loop closure.
+- gyro_in_vo_depth_refined/: Gyro trong VO + Visual/ICP, tinh chỉnh bằng depth.
+- ekf_gyro_tuned/: EKF + gyro + tinh chỉnh visual loop closure.
+- ban_do_tot_nhat/: Bản được chọn sau kiểm tra và lọc đa góc.
+
+Mỗi cấu hình có bản đồ occupancy 2D (ban_do.pgm, ban_do.yaml,
+ban_do_2d.png), điểm 3D (ban_do_3d.ply), ảnh 3D, viewer xem_3d.html,
+database rtabmap.db, depth_quality.csv và loop_audit.json.
+Thư mục ban_do_tot_nhat dùng database của cấu hình nguồn, ghi trong nguon.json.
+
+Dữ liệu trung gian, CSV quỹ đạo, hiệu chuẩn, biểu đồ so sánh, mã nguồn,
+log, báo cáo và kết quả kiểm tra được giữ trong ket_qua_so_sanh/.
+Các lượt thử gián đoạn được giữ riêng dưới pilot_no_recovery/ hoặc interrupted_*.
+Bag gốc và metadata.yaml vẫn ở thư mục scan, không bị sửa.
+Đường dẫn results/rgbd_imu_20261204 vẫn mở được qua liên kết tới vị trí mới.

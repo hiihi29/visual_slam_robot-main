@@ -1,0 +1,10 @@
+{
+  "confident": true,
+  "level_m": -0.16707380829090673,
+  "mad_m": 0.0017873561479251898,
+  "candidate_points": 62435,
+  "dominant_fraction": 0.9213742291983663,
+  "supporting_sampled_frames": 87,
+  "rejection_margin_m": 0.08,
+  "assumption": "Flat floor and approximately fixed camera tilt, checked across the recording; height estimated from depth normals, not supplied."
+}

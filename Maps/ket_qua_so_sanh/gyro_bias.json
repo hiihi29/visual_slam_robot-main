@@ -1,0 +1,13 @@
+{
+  "stationarity_confirmed": true,
+  "duration_s": 3.0,
+  "vo_speed_p95_m_s": 0.006708576008031742,
+  "vo_abs_yawrate_p95_rad_s": 0.0024506493005901566,
+  "vo_max_displacement_m": 0.0006650441825197241,
+  "gyro_samples": 584,
+  "gyro_yaw_std_rad_s": 0.0027499038573642175,
+  "gyro_yaw_bias_rad_s": 0.006403572231207288,
+  "bias_corrected": true,
+  "accelerometer_stationarity": true,
+  "assumption": "Camera stationary during first 3 s, checked against VO; no external reference."
+}

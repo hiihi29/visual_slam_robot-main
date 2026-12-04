@@ -1,0 +1,8 @@
+{
+  "input": "/home/huy2975/visual_slam_robot-main/scan_20261203T024114Z/scan_20261203T024114Z_0.db3",
+  "bytes": 16078147584,
+  "mtime_ns": 1796266372151998300,
+  "read_only_sqlite": true,
+  "ground_truth_available": false,
+  "note": "Bag remains unchanged. SHA256 recorded in input.sha256."
+}

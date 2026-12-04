@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "vo_only": "vo",
+    "ekf_gyro": "ekf",
+    "ekf_accel": "ekf_accel",
+    "gyro_in_vo": "vo_gyro"
+  },
+  "common_valid_frames": 5170,
+  "total_frames": 5206,
+  "map_frame_rule": "id % 3 == 1, common valid mask",
+  "controlled_map_profile": "default",
+  "extra_profiles": [
+    "tuned visual loops on gyro-in-VO, spatial search, 3 path neighbors",
+    "visual+depth ICP, temporal search, 5 path neighbors",
+    "same spatial visual-loop tuning on gyro EKF"
+  ],
+  "planar_motion": true,
+  "ground_truth": false
+}
