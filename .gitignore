@@ -33,6 +33,8 @@ Thumbs.db
 
 /data/results/*
 !/data/results/.gitkeep
+/results/
+/scan_20261203T024114Z/
 
 /Bản ghi thử 1 - 15h.zip
 /Bản ghi thử 1 - 15h/scan_20261201T070146Z_0.db3

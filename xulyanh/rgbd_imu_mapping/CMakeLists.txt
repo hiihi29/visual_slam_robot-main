@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(offline_vo_gyro_ekf)
+find_package(RTABMap REQUIRED COMPONENTS core)
+add_executable(offline offline.cpp)
+target_link_libraries(offline rtabmap::core)
+target_compile_features(offline PRIVATE cxx_std_17)
